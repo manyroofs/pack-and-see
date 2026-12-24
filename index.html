@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pack &amp; See: what to pack and what to see</title>
+  <meta name="description" content="Type where you are going and for how long. Get a packing list that fits the weather, and the best things to see.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M11 9V5h10v4' fill='none' stroke='%2316243a' stroke-width='3'/><rect x='3' y='9' width='26' height='19' rx='5' fill='%23f5b21a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@500;700;800;900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="stage" id="stage">
+      <canvas id="globe" aria-hidden="true"></canvas>
+    </div>
+    <div class="wrap hero-text">
+      <a class="brand" href="./">Pack &amp; See</a>
+      <h1 class="sr-only">Find out what to pack and what to see on your trip</h1>
+      <form id="trip" class="trip" autocomplete="off" novalidate>
+        <div class="sentence">
+          <div class="line"><label for="place">I’m going to</label></div>
+          <div class="combo">
+            <input id="place" name="place" type="text" placeholder="anywhere" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" spellcheck="false" autocapitalize="words">
+            <ul id="options" class="options" role="listbox" aria-label="Matching places" hidden></ul>
+          </div>
+          <div class="line"><label for="days">for</label>
+            <span class="stepper">
+              <button type="button" id="fewer" aria-label="One day less"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+              <input id="days" name="days" type="number" min="1" max="60" value="5" inputmode="numeric">
+              <button type="button" id="longer" aria-label="One day more"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button>
+            </span>
+            <span id="days-word">days</span>
+          </div>
+          <div class="line"><label for="start">leaving</label>
+            <span class="date"><span id="start-text" aria-hidden="true"></span><input id="start" name="start" type="date"></span>
+          </div>
+        </div>
+        <p id="problem" class="problem" role="alert" hidden></p>
+        <button class="go" type="submit">Plan my trip</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="results" tabindex="-1" hidden>
+    <section class="banner" aria-labelledby="trip-title">
+      <div id="banner-photo" class="banner-photo"></div>
+      <div class="wrap banner-text">
+        <p id="trip-when" class="trip-when"></p>
+        <h2 id="trip-title"><span id="trip-name"></span></h2>
+        <a id="credit" class="credit" target="_blank" rel="noopener" hidden></a>
+      </div>
+    </section>
+
+    <section class="wrap weather" aria-label="Weather">
+      <p id="weather-line" class="statement" aria-live="polite"></p>
+      <div id="weather-days" class="weather-days" tabindex="0" role="group" aria-label="Weather for each day"></div>
+      <p class="fine"><span id="weather-note"></span> <button id="unit" type="button" class="text-button"></button></p>
+      <p id="others" class="fine others" hidden></p>
+    </section>
+
+    <section id="pack" class="pack" aria-labelledby="pack-title">
+      <div class="wrap pack-grid">
+        <div class="case-side">
+          <div class="case" id="case" aria-hidden="true">
+            <div class="handle"></div>
+            <div class="shell"><div id="inside" class="inside"></div></div>
+            <div class="lid"><span id="sticker" class="sticker"></span></div>
+            <i class="wheel"></i><i class="wheel"></i>
+          </div>
+          <p id="packed" class="packed" aria-live="polite"></p>
+        </div>
+        <div>
+          <div class="section-head">
+            <h2 id="pack-title">What to pack</h2>
+            <button id="print" type="button" class="text-button">Print the list</button>
+          </div>
+          <div id="list" class="list"></div>
+          <form id="extra" class="extra">
+            <label for="extra-name">Add something of your own</label>
+            <div><input id="extra-name" type="text" maxlength="60"><button type="submit">Add</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="see" class="wrap see" aria-labelledby="see-title">
+      <h2 id="see-title">Best things to see</h2>
+      <p id="see-line" class="see-line" aria-live="polite"></p>
+      <ul id="sights" class="sights"></ul>
+      <button id="more" type="button" class="more" hidden></button>
+    </section>
+
+    <section class="again">
+      <div class="wrap"><button id="again" type="button">Where next?</button></div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Sights and descriptions come from <a href="https://en.wikivoyage.org">Wikivoyage</a> and <a href="https://en.wikipedia.org">Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>), with photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>. Weather comes from <a href="https://open-meteo.com">Open-Meteo</a>. Check opening times before you go.</p>
+  </footer>
+
+  <script src="sights.js"></script>
+  <script src="packing.js"></script>
+  <script src="globe.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
